@@ -1,3 +1,9 @@
+# sudo apt install pcscd pcsc-tools python3-pyscard
+# sudo systemctl enable --now pcscd
+# lsusb | grep -i "advanced card"   # should list the ACR1252
+# pcsc_scan                          # should name the reader; tap a card and it prints a card ATR
+
+
 import time
 from smartcard.System import readers
 from smartcard.util import toHexString

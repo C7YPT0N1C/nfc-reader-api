@@ -4,12 +4,11 @@ After=network-online.target pcscd.service
 Wants=network-online.target pcscd.service
 
 [Service]
-EnvironmentFile=/etc/nfc-agent.env
-ExecStart=/usr/bin/python3 /opt/nfc-agent/nfc_agent.py
+WorkingDirectory=/home/pi/Documents/nfc-reader-api
+EnvironmentFile=/home/pi/Documents/nfc-reader-api/nfc-agent.env
+ExecStart=/usr/bin/python3 /home/pi/Documents/nfc-reader-api/nfc_agent.py
 Restart=always
 RestartSec=3
-# Creates /var/lib/nfc-agent for the offline queue
-StateDirectory=nfc-agent
 
 [Install]
 WantedBy=multi-user.target
